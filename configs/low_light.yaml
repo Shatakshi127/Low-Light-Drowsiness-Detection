@@ -1,0 +1,34 @@
+low_light:
+  enable: true
+  method: llformer_finetuned   # [clahe, ruas, enlightengan, llformer_original, llformer_finetuned]
+
+datasets:
+  train:
+    name: LOL
+    path: data/low_light/LOL/train
+  test:
+    - name: LOL
+      path: data/low_light/LOL/test
+    - name: ExDark
+      path: data/low_light/ExDark/images
+
+preprocessing:
+  input_size: [256, 256]
+  normalize: true
+  denoise: true
+  augmentation:
+    enable: true
+    horizontal_flip: true
+    brightness: 0.2
+    contrast: 0.2
+
+llformer:
+  backbone: llformer
+  pretrained: true
+  fine_tune: true
+  checkpoint: null
+
+inference:
+  batch_size: 4
+  save_enhanced: true
+  output_dir: outputs/low_light_enhanced

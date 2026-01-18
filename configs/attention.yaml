@@ -1,0 +1,24 @@
+attention:
+  enable: true
+
+spatial_attention:
+  enable: true
+  type: dilated
+  kernel_size: 7
+  dilation_rates: [1, 2, 3]
+
+channel_attention:
+  enable: true
+  reduction_ratio: 16
+  pooling: [avg, max]
+
+scam:
+  enable: true
+  fusion: concat   # [add, multiply, concat]
+  projection: true
+
+temporal_attention:
+  enable: true
+  type: self_attention
+  hidden_dim: 256
+  num_heads: 4

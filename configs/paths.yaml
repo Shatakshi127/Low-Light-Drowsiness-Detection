@@ -1,0 +1,17 @@
+paths:
+  data_root: data
+  checkpoints: checkpoints
+  experiments: experiments
+  logs: experiments/logs
+  results: experiments/results
+
+low_light:
+  checkpoints: low_light_vision/checkpoints
+  outputs: outputs/low_light
+
+drowsiness:
+  checkpoints: drowsiness_detection/checkpoints
+  outputs: outputs/drowsiness
+
+explainability:
+  outputs: outputs/explainability

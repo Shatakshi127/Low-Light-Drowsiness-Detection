@@ -1,0 +1,36 @@
+drowsiness:
+  task: classification
+  num_classes: 3   # Alert, Drowsy, Very Drowsy
+  temporal: true
+
+datasets:
+  unified: true
+  sources:
+    - name: YAWDD
+      path: data/drowsiness/YAWDD
+    - name: DDD
+      path: data/drowsiness/DDD
+    - name: NTHU_DDD2
+      path: data/drowsiness/NTHU_DDD2
+    - name: MRL_Eye
+      path: data/drowsiness/MRL_Eye
+    - name: Glasses
+      path: data/drowsiness/Glasses
+    - name: UTA_RLDD
+      path: data/drowsiness/UTA_RLDD
+
+preprocessing:
+  face_crop: true
+  detector: yolov8_face
+  frame_sampling:
+    strategy: uniform
+    frames_per_clip: 16
+  image_size: [224, 224]
+  normalize: true
+  balance: true
+
+labels:
+  scheme:
+    alert: 0
+    drowsy: 1
+    very_drowsy: 2
